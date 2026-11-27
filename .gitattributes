@@ -1,0 +1,4 @@
+# Check text files out with LF line endings on every OS, Windows included.
+# The build copies files byte for byte, so this keeps a local build on Windows
+# identical to the one GitHub Actions publishes.
+* text=auto eol=lf
