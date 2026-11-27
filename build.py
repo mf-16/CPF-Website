@@ -49,7 +49,7 @@ LOOSE_INCLUDE = re.compile(r"<!--\s*include", re.I)
 class BuildError(Exception):
     """A problem the build cannot work around. main() prints it and stops."""
 
-    def __init__(self, where, problem, cause, fix, readme, details=""):
+    def __init__(self, where, problem, cause, fix, readme, details="", output_changed=False):
         super().__init__(problem)
         self.where = where
         self.problem = problem
@@ -57,6 +57,7 @@ class BuildError(Exception):
         self.fix = fix
         self.readme = readme
         self.details = details
+        self.output_changed = output_changed
 
     def report(self):
         lines = [
@@ -381,7 +382,18 @@ def build(out, jar):
         for name in ontology_names():
             say(f"Widoco {WIDOCO_VERSION}: {shown(ONTOLOGIES / name / (name + '.ttl'))} -> ns/{name}/")
             build_ontology(name, tmp, jar)
-        shutil.rmtree(out, ignore_errors=True)
+        if out.exists():
+            try:
+                shutil.rmtree(out)
+            except OSError as error:
+                raise BuildError(
+                    where=f"{shown(out)}/",
+                    problem=f"the new build is ready, but the old one could not be deleted: {error}",
+                    cause="A program has a file or folder in it open, for example an "
+                          "Explorer window, an editor or a terminal.",
+                    fix="Close it and run the build again.",
+                    readme="Troubleshooting",
+                    output_changed=True)
         tmp.replace(out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -405,7 +417,10 @@ def main():
         if error.details:
             print(error.details, file=sys.stderr)
         print(error.report(), file=sys.stderr)
-        print(f"{shown(out)}/ was not changed.", file=sys.stderr)
+        if error.output_changed:
+            print(f"{shown(out)}/ may be incomplete; run the build again.", file=sys.stderr)
+        else:
+            print(f"{shown(out)}/ was not changed.", file=sys.stderr)
         sys.exit(1)
 
     files = sum(1 for p in out.rglob("*") if p.is_file())
