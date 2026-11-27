@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+<link rel="icon" type="image/png" href="resources/rdf.icon"/> <title>Provenance of Data Generation Ontology (PDG-O)</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://www.commonprovenancemodel.org/ns/pdg#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://www.commonprovenancemodel.org/ns/pdg#","name":"Provenance of Data Generation Ontology (PDG-O)", "headline":"The Provenance of Data Generation Ontology (PDG-O) expresses the Provenance of Data Generation (PDG) structures using the OWL 2 Web Ontology Language. The PDG structures are specializations of the provenance structures defined in W3C PROV-DM and are used together with the Common Provenance Model (CPM) to represent the provenance of data generation, such as the generated data, the data generation activities, and the devices, software, and other agents involved. PDG-O is an extension of PROV-O.", "dateReleased":"2026-09-25", "version":"1.0.0", "license":"http://creativecommons.org/licenses/by/4.0/"}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="resources/marked.min.js"></script> 
+    <script> 
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+	var hash = location.hash;
+	if($(hash).offset()!=null){
+	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
+}
+	loadTOC();
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+ $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ };    $(function(){
+      $("#abstract").load("sections/abstract-en.html"); 
+      $("#introduction").load("sections/introduction-en.html"); 
+      $("#nstable").load("sections/ns-en.html"); 
+      $("#overview").load("sections/overview-en.html"); 
+      $("#description").load("sections/description-en.html"); 
+      $("#references").load("sections/references-en.html"); 
+      $("#crossref").load("sections/crossref-en.html", null, loadHash); 
+    });
+    </script> 
+  <link rel="stylesheet" href="/assets/widoco-theme.css">
+</head> 
+
+<body>
+<header class="cpm-header">
+<link rel="stylesheet" href="/assets/fonts.css">
+<a class="cpm-skip" href="#main">Skip to content</a>
+<nav class="cpm-nav" aria-label="Main">
+  <style>
+    .cpm-header { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid #e3e6ea;
+                  -webkit-backdrop-filter: saturate(160%) blur(6px); backdrop-filter: saturate(160%) blur(6px);
+                  font-family: "Overpass", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; text-align: left; }
+    .cpm-skip { position: absolute; left: -999px; top: 0.5rem; background: #1f3a5f; color: #fff; padding: 0.4rem 0.8rem; border-radius: 4px; }
+    .cpm-skip:focus { left: 0.5rem; }
+    .cpm-nav { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap;
+               align-items: center; gap: 0 1.6rem; min-height: 4rem; }
+    .cpm-nav a { color: #4a5562; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 1.1rem 0 1rem;
+                 border-bottom: 2px solid transparent; }
+    .cpm-nav a:hover { color: #1f3a5f; background: transparent; }
+    .cpm-nav a[href]:hover { background: transparent; }  /* override WIDOCO's link hover highlight */
+    .cpm-nav a.cpm-top.active { color: #1c2530; border-bottom-color: #e8742a; }
+    .cpm-nav .cpm-brand { display: flex; align-items: center; gap: 0.65rem; margin-right: auto; padding: 0.6rem 0;
+                          border: 0; color: #1f3a5f; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
+    .cpm-nav .cpm-brand:hover { color: #1f3a5f; }
+    .cpm-nav .cpm-mark { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem;
+                         border-radius: 6px; background: #1f3a5f; color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+                         box-shadow: inset -4px -4px 0 #e8742a; }
+    /* dropdowns: open on hover (mouse), on keyboard focus, or by the caret button (touch) */
+    .cpm-nav .cpm-dd { position: relative; display: flex; align-items: center; }
+    .cpm-nav .cpm-caret { background: none; border: 0; color: #6b7682; cursor: pointer; font: inherit; font-size: 0.7em;
+                          padding: 0.25rem 0.15rem; margin: 0 0 0 0.2rem; line-height: 1; }
+    .cpm-nav .cpm-sub { position: absolute; top: calc(100% - 0.35rem); left: -0.9rem; min-width: 17rem; margin: 0; padding: 0.45rem 0;
+                        list-style: none; background: #ffffff; border: 1px solid #e3e6ea; border-radius: 6px;
+                        box-shadow: 0 10px 28px rgba(28, 37, 48, 0.12); text-align: left;
+                        visibility: hidden; opacity: 0; transform: translateY(4px);
+                        transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.3s; }
+    .cpm-nav .cpm-dd--end .cpm-sub { left: auto; right: -0.9rem; }   /* set by the script when the menu would leave the window */
+    .cpm-nav .cpm-dd:hover .cpm-sub, .cpm-nav .cpm-dd:focus-within .cpm-sub, .cpm-nav .cpm-dd.open .cpm-sub {
+                        visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .cpm-nav .cpm-sub li { margin: 0; padding: 0; list-style: none; background: none; }
+    .cpm-nav .cpm-sub a { display: block; color: #1c2530; font-weight: 600; font-size: 0.9rem; padding: 0.45rem 1rem; border: 0; white-space: nowrap; }
+    .cpm-nav .cpm-sub a[href]:hover, .cpm-nav .cpm-sub a:focus, .cpm-nav .cpm-sub a.active { background: #f5f7f9; color: #1f3a5f; }
+    .cpm-nav .cpm-sub a.active { box-shadow: inset 3px 0 0 #e8742a; }
+    .cpm-nav .cpm-sub small { display: block; color: #6b7682; font-weight: 400; font-size: 0.8rem; }
+    @media (max-width: 48rem) {
+      .cpm-nav { gap: 0 1.1rem; }
+      .cpm-nav .cpm-brand { flex-basis: 100%; }
+      .cpm-nav a { padding: 0.5rem 0 0.6rem; }
+    }
+  </style>
+  <a class="cpm-brand" href="/"><span class="cpm-mark" aria-hidden="true">CPM</span>Common Provenance Model</a>
+  <a class="cpm-top cpm-home" href="/">Home</a>
+  <div class="cpm-dd">
+    <a class="cpm-top" href="/specification/">CPM specification</a>
+    <button type="button" class="cpm-caret" aria-expanded="false" aria-label="CPM specification sections">&#9662;</button>
+    <ul class="cpm-sub">
+      <li><a href="/specification/#spec-terminology">Terminology</a></li>
+      <li><a href="/specification/#spec-chain">Provenance chains</a></li>
+      <li><a href="/specification/#spec-component">Structure of a provenance component</a></li>
+      <li><a href="/specification/#spec-linking">Linking provenance components</a></li>
+      <li><a href="/specification/#spec-rules">Summary of rules</a></li>
+    </ul>
+  </div>
+  <div class="cpm-dd">
+    <a class="cpm-top" href="/ontologies/">Ontologies</a>
+    <button type="button" class="cpm-caret" aria-expanded="false" aria-label="Ontologies">&#9662;</button>
+    <ul class="cpm-sub">
+      <li><a href="/ns/cpm/">CPM-O<small>Common Provenance Model Ontology</small></a></li>
+      <li><a href="/ns/pbm/">PBM-O<small>Provenance of Biological Material Ontology</small></a></li>
+      <li><a href="/ns/pdg/">PDG-O<small>Provenance of Data Generation Ontology</small></a></li>
+      <li><a href="/ontologies/known-issues/">Known issues</a></li>
+    </ul>
+  </div>
+  <div class="cpm-dd">
+    <a class="cpm-top" href="/usage/">Usage</a>
+    <button type="button" class="cpm-caret" aria-expanded="false" aria-label="Usage">&#9662;</button>
+    <ul class="cpm-sub">
+      <li><a href="/usage/traversal/">Traversal algorithm</a></li>
+      <li><a href="/usage/examples/">Examples</a></li>
+    </ul>
+  </div>
+  <div class="cpm-dd">
+    <a class="cpm-top" href="/about/">About</a>
+    <button type="button" class="cpm-caret" aria-expanded="false" aria-label="About">&#9662;</button>
+    <ul class="cpm-sub">
+      <li><a href="/about/">Acknowledgements</a></li>
+      <li><a href="/about/materials/">Further materials</a></li>
+      <li><a href="/about/roadmap/">Roadmap</a></li>
+      <li><a href="/about/adoption/">Adoption</a></li>
+    </ul>
+  </div>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      function mark(sel) { document.querySelectorAll(sel).forEach(function (a) { a.classList.add("active"); }); }
+      // active top-level tab
+      if (p === "/" || p === "/index.html") { mark('.cpm-nav a.cpm-home'); }
+      var map = { "/specification/": "/specification/", "/ontologies/": "/ontologies/", "/ns/": "/ontologies/", "/usage/": "/usage/", "/about/": "/about/" };
+      Object.keys(map).forEach(function (k) {
+        if (p.indexOf(k) === 0) { mark('.cpm-nav a.cpm-top[href="' + map[k] + '"]'); }
+      });
+      // current ontology in the dropdown
+      ["/ns/cpm/", "/ns/pbm/", "/ns/pdg/", "/usage/traversal/", "/usage/examples/",
+       "/about/materials/", "/about/roadmap/", "/about/adoption/", "/ontologies/known-issues/"].forEach(function (k) {
+        if (p.indexOf(k) === 0 || p === k.slice(0, -1)) { mark('.cpm-nav .cpm-sub a[href="' + k + '"]'); }
+      });
+      if (p === "/about/" || p === "/about/index.html") { mark('.cpm-nav .cpm-sub a[href="/about/"]'); }
+      // on-page table of contents: filled from the h2/h3 headings of .content into aside.toc
+      document.addEventListener("DOMContentLoaded", function () {
+        var aside = document.querySelector("aside.toc"), content = document.querySelector(".content");
+        if (!aside || !content) { return; }
+        var hs = content.querySelectorAll("h2[id], h3[id]"), links = [];
+        if (!hs.length) { return; }
+        var title = document.createElement("p"); title.className = "toc-title"; title.textContent = "On this page";
+        var root = document.createElement("ol"), sub = null;
+        hs.forEach(function (h) {
+          var li = document.createElement("li"), a = document.createElement("a");
+          a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a); links.push([h, a]);
+          if (h.tagName === "H2") { root.appendChild(li); sub = null; }
+          else { if (!sub) { sub = document.createElement("ol"); (root.lastElementChild || root).appendChild(sub); } sub.appendChild(li); }
+        });
+        aside.appendChild(title); aside.appendChild(root);
+        function spy() {
+          var cur = links[0];
+          links.forEach(function (x) { if (x[0].getBoundingClientRect().top < 120) { cur = x; } });
+          links.forEach(function (x) { x[1].classList.toggle("active", x === cur); });
+        }
+        window.addEventListener("scroll", spy, { passive: true }); spy();
+      });
+      // caret buttons: toggle on click/tap; close on outside click or Escape
+      var dds = document.querySelectorAll(".cpm-nav .cpm-dd");
+      function closeAll(except) {
+        dds.forEach(function (d) { if (d !== except) { d.classList.remove("open");
+          d.querySelector(".cpm-caret").setAttribute("aria-expanded", "false"); } });
+      }
+      // a dropdown that would extend past the right edge of the window opens to the left instead
+      function fit(d) {
+        d.classList.remove("cpm-dd--end");
+        var r = d.querySelector(".cpm-sub").getBoundingClientRect();
+        if (r.right > document.documentElement.clientWidth - 8) { d.classList.add("cpm-dd--end"); }
+      }
+      dds.forEach(function (d) {
+        var b = d.querySelector(".cpm-caret");
+        d.addEventListener("mouseenter", function () { fit(d); });
+        d.addEventListener("focusin", function () { fit(d); });
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          fit(d);
+          var open = !d.classList.contains("open");
+          closeAll(d);
+          d.classList.toggle("open", open);
+          b.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+      // also on load and resize: a hidden menu that extends past the window would otherwise widen the page
+      function fitAll() { dds.forEach(fit); }
+      fitAll();
+      window.addEventListener("resize", fitAll);
+      document.addEventListener("click", function () { closeAll(null); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeAll(null); if (document.activeElement && document.activeElement.closest(".cpm-dd")) { document.activeElement.blur(); } }
+      });
+    })();
+  </script>
+</nav>
+</header>
+
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>Provenance of Data Generation Ontology (PDG-O)</h1>
+<h2>Release: 2026-09-25</h2>
+
+
+<dl>
+<dt>This version:</dt>
+<dd><a href="/ns/pdg/1.0.0">https://www.commonprovenancemodel.org/ns/pdg/1.0.0</a></dd>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Imported Ontologies:</dt>
+<dd><a href="http://www.w3.org/ns/prov-o#">prov-o#</a></dd>
+
+<dt>See also:</dt>
+<dd><a href="/ns/cpm#">https://www.commonprovenancemodel.org/ns/cpm#</a></dd><dd><a href="/ns/pbm#">https://www.commonprovenancemodel.org/ns/pbm#</a></dd><dd><a href="/ontologies/known-issues/">https://www.commonprovenancemodel.org/ontologies/known-issues/</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="http://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-http://creativecommons.org/licenses/by/4.0/-blue.svg" alt="http://creativecommons.org/licenses/by/4.0/" /></a>
+</dd><!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd> Provenance of Data Generation Ontology (PDG-O). Revision: 1.0.0. Retrieved from: https://www.commonprovenancemodel.org/ns/pdg/1.0.0</dd>
+</dl>
+
+
+</div>
+     <div id="abstract"></div>
+<div id="toc"></div>     <div id="introduction"></div>
+	  <div id="nstable"></div>
+     <div id="overview"></div>
+     <div id="description"></div>
+     <div id="crossref"></div>
+     <div id="references"></div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+<footer class="cpm-footer">
+  <style>
+    .cpm-footer { margin-top: 3rem; background: #f5f7f9; border-top: 1px solid #e3e6ea; color: #4a5562;
+                  font-family: "Lato", "Helvetica Neue", Arial, sans-serif; font-size: 0.9rem; line-height: 1.6; text-align: left; }
+    .cpm-footer-inner { max-width: 76rem; margin: 0 auto; padding: 2.25rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
+                        display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; }
+    .cpm-footer .cpm-footer-brand { font-family: "Overpass", "Helvetica Neue", Arial, sans-serif; font-weight: 800; color: #1f3a5f; font-size: 1rem; margin: 0 0 0.3rem; }
+    .cpm-footer p { margin: 0 0 0.4rem; max-width: 34rem; }
+    .cpm-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem;
+                     font-family: "Overpass", "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+    .cpm-footer li { margin: 0; background: none; }
+    .cpm-footer a { color: #1f3a5f; text-decoration: none; }
+    .cpm-footer a:hover { color: #b9561a; background: transparent; }
+    .cpm-footer .todo { background: #fff4ce; border: 1px dashed #e0c36a; padding: 0.1em 0.35em; border-radius: 3px; }
+    .cpm-footer .attention, .cpm-footer .attention a { color: #c0392b; }   /* to be reviewed */
+  </style>
+  <div class="cpm-footer-inner">
+    <div>
+      <p class="cpm-footer-brand">Common Provenance Model</p>
+      <p><a href="https://github.com/Common-Provenance-Framework">Common Provenance Framework on GitHub</a></p>
+      <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <p class="attention">Contact: <a href="mailto:contact@commonprovenancemodel.org">contact@commonprovenancemodel.org</a></p>
+    </div>
+    <ul>
+      <li><a href="/specification/">CPM specification</a></li>
+      <li><a href="/ontologies/">Ontologies</a></li>
+      <li><a href="/usage/">Usage</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/about/materials/">Further materials</a></li>
+      <li><a href="/about/roadmap/">Roadmap</a></li>
+      <li><a href="/about/adoption/">Adoption</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
