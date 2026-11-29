@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=/about/materials/">
-  <link rel="canonical" href="/about/materials/">
+  <meta http-equiv="refresh" content="0; url=/CPF-Website/about/materials/">
+  <link rel="canonical" href="/CPF-Website/about/materials/">
   <title>Further materials</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/CPF-Website/assets/site.css">
 </head>
 <body>
 <header class="cpm-header">
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/CPF-Website/assets/fonts.css">
 <a class="cpm-skip" href="#main">Skip to content</a>
 <nav class="cpm-nav" aria-label="Main">
   <style>
@@ -55,63 +55,68 @@
       .cpm-nav a { padding: 0.5rem 0 0.6rem; }
     }
   </style>
-  <a class="cpm-brand" href="/"><span class="cpm-mark" aria-hidden="true">CPM</span>Common Provenance Model</a>
-  <a class="cpm-top cpm-home" href="/">Home</a>
+  <a class="cpm-brand" href="/CPF-Website/"><span class="cpm-mark" aria-hidden="true">CPM</span>Common Provenance Model</a>
+  <a class="cpm-top cpm-home" href="/CPF-Website/">Home</a>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/specification/">CPM specification</a>
+    <a class="cpm-top" href="/CPF-Website/specification/">CPM specification</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="CPM specification sections">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/specification/#spec-terminology">Terminology</a></li>
-      <li><a href="/specification/#spec-chain">Provenance chains</a></li>
-      <li><a href="/specification/#spec-component">Structure of a provenance component</a></li>
-      <li><a href="/specification/#spec-linking">Linking provenance components</a></li>
-      <li><a href="/specification/#spec-rules">Summary of rules</a></li>
+      <li><a href="/CPF-Website/specification/#spec-terminology">Terminology</a></li>
+      <li><a href="/CPF-Website/specification/#spec-chain">Provenance chains</a></li>
+      <li><a href="/CPF-Website/specification/#spec-component">Structure of a provenance component</a></li>
+      <li><a href="/CPF-Website/specification/#spec-linking">Linking provenance components</a></li>
+      <li><a href="/CPF-Website/specification/#spec-rules">Summary of rules</a></li>
     </ul>
   </div>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/ontologies/">Ontologies</a>
+    <a class="cpm-top" href="/CPF-Website/ontologies/">Ontologies</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="Ontologies">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/ns/cpm/">CPM-O<small>Common Provenance Model Ontology</small></a></li>
-      <li><a href="/ns/pbm/">PBM-O<small>Provenance of Biological Material Ontology</small></a></li>
-      <li><a href="/ns/pdg/">PDG-O<small>Provenance of Data Generation Ontology</small></a></li>
-      <li><a href="/ontologies/known-issues/">Known issues</a></li>
+      <li><a href="/CPF-Website/ns/cpm/">CPM-O<small>Common Provenance Model Ontology</small></a></li>
+      <li><a href="/CPF-Website/ns/pbm/">PBM-O<small>Provenance of Biological Material Ontology</small></a></li>
+      <li><a href="/CPF-Website/ns/pdg/">PDG-O<small>Provenance of Data Generation Ontology</small></a></li>
+      <li><a href="/CPF-Website/ontologies/known-issues/">Known issues</a></li>
     </ul>
   </div>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/usage/">Usage</a>
+    <a class="cpm-top" href="/CPF-Website/usage/">Usage</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="Usage">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/usage/traversal/">Traversal algorithm</a></li>
-      <li><a href="/usage/examples/">Examples</a></li>
+      <li><a href="/CPF-Website/usage/traversal/">Traversal algorithm</a></li>
+      <li><a href="/CPF-Website/usage/examples/">Examples</a></li>
     </ul>
   </div>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/about/">About</a>
+    <a class="cpm-top" href="/CPF-Website/about/">About</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="About">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/about/">Acknowledgements</a></li>
-      <li><a href="/about/materials/">Further materials</a></li>
-      <li><a href="/about/roadmap/">Roadmap</a></li>
-      <li><a href="/about/adoption/">Adoption</a></li>
+      <li><a href="/CPF-Website/about/">Acknowledgements</a></li>
+      <li><a href="/CPF-Website/about/materials/">Further materials</a></li>
+      <li><a href="/CPF-Website/about/roadmap/">Roadmap</a></li>
+      <li><a href="/CPF-Website/about/adoption/">Adoption</a></li>
     </ul>
   </div>
   <script>
     (function () {
+      // B: the subfolder the site is served from ("" at the root of a domain),
+      // read from the Home link, which build.py --base-path prefixes like all links
+      var home = document.querySelector(".cpm-nav a.cpm-home");
+      var B = home ? home.getAttribute("href").replace(/\/$/, "") : "";
       var p = window.location.pathname;
+      if (B && (p === B || p.indexOf(B + "/") === 0)) { p = p.slice(B.length) || "/"; }
       function mark(sel) { document.querySelectorAll(sel).forEach(function (a) { a.classList.add("active"); }); }
       // active top-level tab
       if (p === "/" || p === "/index.html") { mark('.cpm-nav a.cpm-home'); }
       var map = { "/specification/": "/specification/", "/ontologies/": "/ontologies/", "/ns/": "/ontologies/", "/usage/": "/usage/", "/about/": "/about/" };
       Object.keys(map).forEach(function (k) {
-        if (p.indexOf(k) === 0) { mark('.cpm-nav a.cpm-top[href="' + map[k] + '"]'); }
+        if (p.indexOf(k) === 0) { mark('.cpm-nav a.cpm-top[href="' + B + map[k] + '"]'); }
       });
       // current ontology in the dropdown
       ["/ns/cpm/", "/ns/pbm/", "/ns/pdg/", "/usage/traversal/", "/usage/examples/",
        "/about/materials/", "/about/roadmap/", "/about/adoption/", "/ontologies/known-issues/"].forEach(function (k) {
-        if (p.indexOf(k) === 0 || p === k.slice(0, -1)) { mark('.cpm-nav .cpm-sub a[href="' + k + '"]'); }
+        if (p.indexOf(k) === 0 || p === k.slice(0, -1)) { mark('.cpm-nav .cpm-sub a[href="' + B + k + '"]'); }
       });
-      if (p === "/about/" || p === "/about/index.html") { mark('.cpm-nav .cpm-sub a[href="/about/"]'); }
+      if (p === "/about/" || p === "/about/index.html") { mark('.cpm-nav .cpm-sub a[href="' + B + '/about/"]'); }
       // on-page table of contents: filled from the h2/h3 headings of .content into aside.toc
       document.addEventListener("DOMContentLoaded", function () {
         var aside = document.querySelector("aside.toc"), content = document.querySelector(".content");
@@ -174,7 +179,7 @@
 
 <main class="page" id="main">
 <h1>Further materials</h1>
-<p>This page has moved to <a href="/about/materials/">About &rsaquo; Further materials</a>.</p>
+<p>This page has moved to <a href="/CPF-Website/about/materials/">About &rsaquo; Further materials</a>.</p>
 </main>
 <footer class="cpm-footer">
   <style>
@@ -200,13 +205,13 @@
       <p class="attention">Contact: <a href="mailto:contact@commonprovenancemodel.org">contact@commonprovenancemodel.org</a></p>
     </div>
     <ul>
-      <li><a href="/specification/">CPM specification</a></li>
-      <li><a href="/ontologies/">Ontologies</a></li>
-      <li><a href="/usage/">Usage</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/about/materials/">Further materials</a></li>
-      <li><a href="/about/roadmap/">Roadmap</a></li>
-      <li><a href="/about/adoption/">Adoption</a></li>
+      <li><a href="/CPF-Website/specification/">CPM specification</a></li>
+      <li><a href="/CPF-Website/ontologies/">Ontologies</a></li>
+      <li><a href="/CPF-Website/usage/">Usage</a></li>
+      <li><a href="/CPF-Website/about/">About</a></li>
+      <li><a href="/CPF-Website/about/materials/">Further materials</a></li>
+      <li><a href="/CPF-Website/about/roadmap/">Roadmap</a></li>
+      <li><a href="/CPF-Website/about/adoption/">Adoption</a></li>
     </ul>
   </div>
 </footer>

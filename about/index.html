@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acknowledgements</title>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/CPF-Website/assets/site.css">
 </head>
 <body>
 <header class="cpm-header">
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/CPF-Website/assets/fonts.css">
 <a class="cpm-skip" href="#main">Skip to content</a>
 <nav class="cpm-nav" aria-label="Main">
   <style>
@@ -53,63 +53,68 @@
       .cpm-nav a { padding: 0.5rem 0 0.6rem; }
     }
   </style>
-  <a class="cpm-brand" href="/"><span class="cpm-mark" aria-hidden="true">CPM</span>Common Provenance Model</a>
-  <a class="cpm-top cpm-home" href="/">Home</a>
+  <a class="cpm-brand" href="/CPF-Website/"><span class="cpm-mark" aria-hidden="true">CPM</span>Common Provenance Model</a>
+  <a class="cpm-top cpm-home" href="/CPF-Website/">Home</a>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/specification/">CPM specification</a>
+    <a class="cpm-top" href="/CPF-Website/specification/">CPM specification</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="CPM specification sections">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/specification/#spec-terminology">Terminology</a></li>
-      <li><a href="/specification/#spec-chain">Provenance chains</a></li>
-      <li><a href="/specification/#spec-component">Structure of a provenance component</a></li>
-      <li><a href="/specification/#spec-linking">Linking provenance components</a></li>
-      <li><a href="/specification/#spec-rules">Summary of rules</a></li>
+      <li><a href="/CPF-Website/specification/#spec-terminology">Terminology</a></li>
+      <li><a href="/CPF-Website/specification/#spec-chain">Provenance chains</a></li>
+      <li><a href="/CPF-Website/specification/#spec-component">Structure of a provenance component</a></li>
+      <li><a href="/CPF-Website/specification/#spec-linking">Linking provenance components</a></li>
+      <li><a href="/CPF-Website/specification/#spec-rules">Summary of rules</a></li>
     </ul>
   </div>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/ontologies/">Ontologies</a>
+    <a class="cpm-top" href="/CPF-Website/ontologies/">Ontologies</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="Ontologies">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/ns/cpm/">CPM-O<small>Common Provenance Model Ontology</small></a></li>
-      <li><a href="/ns/pbm/">PBM-O<small>Provenance of Biological Material Ontology</small></a></li>
-      <li><a href="/ns/pdg/">PDG-O<small>Provenance of Data Generation Ontology</small></a></li>
-      <li><a href="/ontologies/known-issues/">Known issues</a></li>
+      <li><a href="/CPF-Website/ns/cpm/">CPM-O<small>Common Provenance Model Ontology</small></a></li>
+      <li><a href="/CPF-Website/ns/pbm/">PBM-O<small>Provenance of Biological Material Ontology</small></a></li>
+      <li><a href="/CPF-Website/ns/pdg/">PDG-O<small>Provenance of Data Generation Ontology</small></a></li>
+      <li><a href="/CPF-Website/ontologies/known-issues/">Known issues</a></li>
     </ul>
   </div>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/usage/">Usage</a>
+    <a class="cpm-top" href="/CPF-Website/usage/">Usage</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="Usage">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/usage/traversal/">Traversal algorithm</a></li>
-      <li><a href="/usage/examples/">Examples</a></li>
+      <li><a href="/CPF-Website/usage/traversal/">Traversal algorithm</a></li>
+      <li><a href="/CPF-Website/usage/examples/">Examples</a></li>
     </ul>
   </div>
   <div class="cpm-dd">
-    <a class="cpm-top" href="/about/">About</a>
+    <a class="cpm-top" href="/CPF-Website/about/">About</a>
     <button type="button" class="cpm-caret" aria-expanded="false" aria-label="About">&#9662;</button>
     <ul class="cpm-sub">
-      <li><a href="/about/">Acknowledgements</a></li>
-      <li><a href="/about/materials/">Further materials</a></li>
-      <li><a href="/about/roadmap/">Roadmap</a></li>
-      <li><a href="/about/adoption/">Adoption</a></li>
+      <li><a href="/CPF-Website/about/">Acknowledgements</a></li>
+      <li><a href="/CPF-Website/about/materials/">Further materials</a></li>
+      <li><a href="/CPF-Website/about/roadmap/">Roadmap</a></li>
+      <li><a href="/CPF-Website/about/adoption/">Adoption</a></li>
     </ul>
   </div>
   <script>
     (function () {
+      // B: the subfolder the site is served from ("" at the root of a domain),
+      // read from the Home link, which build.py --base-path prefixes like all links
+      var home = document.querySelector(".cpm-nav a.cpm-home");
+      var B = home ? home.getAttribute("href").replace(/\/$/, "") : "";
       var p = window.location.pathname;
+      if (B && (p === B || p.indexOf(B + "/") === 0)) { p = p.slice(B.length) || "/"; }
       function mark(sel) { document.querySelectorAll(sel).forEach(function (a) { a.classList.add("active"); }); }
       // active top-level tab
       if (p === "/" || p === "/index.html") { mark('.cpm-nav a.cpm-home'); }
       var map = { "/specification/": "/specification/", "/ontologies/": "/ontologies/", "/ns/": "/ontologies/", "/usage/": "/usage/", "/about/": "/about/" };
       Object.keys(map).forEach(function (k) {
-        if (p.indexOf(k) === 0) { mark('.cpm-nav a.cpm-top[href="' + map[k] + '"]'); }
+        if (p.indexOf(k) === 0) { mark('.cpm-nav a.cpm-top[href="' + B + map[k] + '"]'); }
       });
       // current ontology in the dropdown
       ["/ns/cpm/", "/ns/pbm/", "/ns/pdg/", "/usage/traversal/", "/usage/examples/",
        "/about/materials/", "/about/roadmap/", "/about/adoption/", "/ontologies/known-issues/"].forEach(function (k) {
-        if (p.indexOf(k) === 0 || p === k.slice(0, -1)) { mark('.cpm-nav .cpm-sub a[href="' + k + '"]'); }
+        if (p.indexOf(k) === 0 || p === k.slice(0, -1)) { mark('.cpm-nav .cpm-sub a[href="' + B + k + '"]'); }
       });
-      if (p === "/about/" || p === "/about/index.html") { mark('.cpm-nav .cpm-sub a[href="/about/"]'); }
+      if (p === "/about/" || p === "/about/index.html") { mark('.cpm-nav .cpm-sub a[href="' + B + '/about/"]'); }
       // on-page table of contents: filled from the h2/h3 headings of .content into aside.toc
       document.addEventListener("DOMContentLoaded", function () {
         var aside = document.querySelector("aside.toc"), content = document.querySelector(".content");
@@ -177,23 +182,23 @@
 <p>The following organizations were the main contributors to the Common Provenance Model.</p>
 <ul class="logos">
   <li>
-    <a href="https://www.bbmri-eric.eu/"><img src="/about/img/bbmri-eric.jpg" alt="BBMRI-ERIC logo"></a>
+    <a href="https://www.bbmri-eric.eu/"><img src="/CPF-Website/about/img/bbmri-eric.jpg" alt="BBMRI-ERIC logo"></a>
     <span><a href="https://www.bbmri-eric.eu/">BBMRI-ERIC</a></span>
   </li>
   <li>
-    <a href="https://ics.muni.cz/en"><img src="/about/img/muni-ics.png" alt="Institute of Computer Science, Masaryk University logo"></a>
+    <a href="https://ics.muni.cz/en"><img src="/CPF-Website/about/img/muni-ics.png" alt="Institute of Computer Science, Masaryk University logo"></a>
     <span><a href="https://ics.muni.cz/en">Institute of Computer Science, Masaryk University</a></span>
   </li>
   <li>
-    <a href="https://www.crs4.it/"><img src="/about/img/crs4.png" alt="CRS4 logo"></a>
+    <a href="https://www.crs4.it/"><img src="/CPF-Website/about/img/crs4.png" alt="CRS4 logo"></a>
     <span><a href="https://www.crs4.it/">CRS4</a><br>Centro di Ricerca, Sviluppo e Studi Superiori in Sardegna</span>
   </li>
   <li>
-    <a href="https://www.medunigraz.at/en/"><img src="/about/img/medunigraz.png" alt="Medical University of Graz logo"></a>
+    <a href="https://www.medunigraz.at/en/"><img src="/CPF-Website/about/img/medunigraz.png" alt="Medical University of Graz logo"></a>
     <span><a href="https://www.medunigraz.at/en/">Medical University of Graz</a></span>
   </li>
   <li>
-    <a href="https://www.ukw.de/en/clinical-departments/interdisciplinary-research-and-treatment-centers/interdisciplinary-bank-of-biomaterials-and-data-wuerzburg-ibdw/"><img src="/about/img/ibdw.png" alt="Interdisciplinary Bank of Biomaterials and Data Würzburg (ibdw) logo"></a>
+    <a href="https://www.ukw.de/en/clinical-departments/interdisciplinary-research-and-treatment-centers/interdisciplinary-bank-of-biomaterials-and-data-wuerzburg-ibdw/"><img src="/CPF-Website/about/img/ibdw.png" alt="Interdisciplinary Bank of Biomaterials and Data Würzburg (ibdw) logo"></a>
     <span><a href="https://www.ukw.de/en/clinical-departments/interdisciplinary-research-and-treatment-centers/interdisciplinary-bank-of-biomaterials-and-data-wuerzburg-ibdw/">Interdisciplinary Bank of Biomaterials and Data Würzburg (ibdw)</a></span>
   </li>
 </ul>
@@ -202,19 +207,19 @@
 <p>The work on the Common Provenance Model has been supported by the following projects funded by the European Union:</p>
 <ul class="logos">
   <li>
-    <a href="https://www.eosc-life.eu/"><img src="/about/img/eosc-life.png" alt="EOSC-Life logo"></a>
+    <a href="https://www.eosc-life.eu/"><img src="/CPF-Website/about/img/eosc-life.png" alt="EOSC-Life logo"></a>
     <span><a href="https://www.eosc-life.eu/">EOSC-Life</a><br>grant agreement No. 824087</span>
   </li>
   <li>
-    <a href="https://by-covid.org/"><img src="/about/img/by-covid-logo-light-bg.svg" alt="BY-COVID logo"></a>
+    <a href="https://by-covid.org/"><img src="/CPF-Website/about/img/by-covid-logo-light-bg.svg" alt="BY-COVID logo"></a>
     <span><a href="https://by-covid.org/">BY-COVID</a><br>grant agreement No. 101046203</span>
   </li>
   <li>
-    <a href="https://www.bbmri-eric.eu/scientific-collaboration/evolvebbmri/"><img src="/about/img/evolvebbmri.png" alt="EvolveBBMRI logo"></a>
+    <a href="https://www.bbmri-eric.eu/scientific-collaboration/evolvebbmri/"><img src="/CPF-Website/about/img/evolvebbmri.png" alt="EvolveBBMRI logo"></a>
     <span><a href="https://www.bbmri-eric.eu/scientific-collaboration/evolvebbmri/">EvolveBBMRI</a><br>grant agreement No. 101131701</span>
   </li>
   <li>
-    <a href="https://quantumproject.eu/"><img src="/about/img/quantum.png" alt="QUANTUM logo"></a>
+    <a href="https://quantumproject.eu/"><img src="/CPF-Website/about/img/quantum.png" alt="QUANTUM logo"></a>
     <span><a href="https://quantumproject.eu/">QUANTUM</a><br>grant agreement No. 101137057</span>
   </li>
 </ul>
@@ -263,13 +268,13 @@
       <p class="attention">Contact: <a href="mailto:contact@commonprovenancemodel.org">contact@commonprovenancemodel.org</a></p>
     </div>
     <ul>
-      <li><a href="/specification/">CPM specification</a></li>
-      <li><a href="/ontologies/">Ontologies</a></li>
-      <li><a href="/usage/">Usage</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/about/materials/">Further materials</a></li>
-      <li><a href="/about/roadmap/">Roadmap</a></li>
-      <li><a href="/about/adoption/">Adoption</a></li>
+      <li><a href="/CPF-Website/specification/">CPM specification</a></li>
+      <li><a href="/CPF-Website/ontologies/">Ontologies</a></li>
+      <li><a href="/CPF-Website/usage/">Usage</a></li>
+      <li><a href="/CPF-Website/about/">About</a></li>
+      <li><a href="/CPF-Website/about/materials/">Further materials</a></li>
+      <li><a href="/CPF-Website/about/roadmap/">Roadmap</a></li>
+      <li><a href="/CPF-Website/about/adoption/">Adoption</a></li>
     </ul>
   </div>
 </footer>
