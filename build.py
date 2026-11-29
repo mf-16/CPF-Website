@@ -4,6 +4,7 @@
     python build.py                 build the site into _site/
     python build.py --out DIR       build into DIR instead
     python build.py --widoco JAR    use this Widoco jar instead of downloading one
+    python build.py --base-path /X  for a site served from the subfolder /X/
 
 On Windows, use `py` instead of `python`. Needs Python 3.9+, Java 17+ and
 internet access. README.md explains what the build does and how to change it.
@@ -39,6 +40,13 @@ WIDOCO_URL = (
 WIDOCO_SHA256 = "be57a270fffb91e55810fa308717e704a44e2e7c027a3d68125a49da6c8b4e2b"
 WIDOCO_FLAGS = ["-getOntologyMetadata", "-rewriteAll", "-lang", "en"]
 MIN_JAVA = 17
+
+# Root-relative links (href="/...", src="/...", url(/...), meta refresh url=/...),
+# rewritten by --base-path for a site served from a subfolder.
+ROOT_LINK = re.compile(r'(\s(?:href|src|action)=["\'])/(?!/)')
+REFRESH_LINK = re.compile(r'(<meta http-equiv="refresh" content="\d+;\s*url=)/(?!/)', re.I)
+CSS_LINK = re.compile(r'(url\(\s*["\']?)/(?!/)')
+BASE_PATH = re.compile(r"(/[A-Za-z0-9._~-]+)+")
 
 # A line such as `<!-- include: header -->` is replaced by partials/header.html.
 INCLUDE = re.compile(r"^<!-- include: ([\w-]+) -->\n", re.M)
@@ -344,6 +352,24 @@ def build_ontology(name, out, jar):
     write(dest / "index.html", text)  # so /ns/<name>/ serves the page
 
 
+# --- step 4: a site served from a subfolder ----------------------------------
+
+def apply_base_path(out, base):
+    """Prefix the root-relative links with `base` (e.g. /CPF-Website).
+
+    The pages link root-relatively (/about/, /assets/site.css), which works when
+    the site is served from the root of a domain. GitHub Pages without a custom
+    domain serves it from https://<owner>.github.io/<repository>/ instead.
+    """
+    for page in sorted(out.rglob("*.html")):
+        text = read(page)
+        text = ROOT_LINK.sub(lambda m: m.group(1) + base + "/", text)
+        text = REFRESH_LINK.sub(lambda m: m.group(1) + base + "/", text)
+        write(page, text)
+    for css in sorted(out.rglob("*.css")):
+        write(css, CSS_LINK.sub(lambda m: m.group(1) + base + "/", read(css)))
+
+
 # --- putting it together -----------------------------------------------------
 
 def check_out_folder(out):
@@ -371,7 +397,7 @@ def ontology_names():
                   if p.is_dir() and not p.name.startswith("."))
 
 
-def build(out, jar):
+def build(out, jar, base=""):
     # Build into a temporary folder and swap it in at the end, so a failed
     # build leaves the previous output untouched.
     tmp = out.with_name(out.name + ".tmp")
@@ -382,6 +408,9 @@ def build(out, jar):
         for name in ontology_names():
             say(f"Widoco {WIDOCO_VERSION}: {shown(ONTOLOGIES / name / (name + '.ttl'))} -> ns/{name}/")
             build_ontology(name, tmp, jar)
+        if base:
+            say(f"Prefixing root-relative links with {base}")
+            apply_base_path(tmp, base)
         if out.exists():
             try:
                 shutil.rmtree(out)
@@ -405,14 +434,20 @@ def main():
                         help="output folder (default: _site/); it is replaced on every run")
     parser.add_argument("--widoco", metavar="JAR",
                         help="use this Widoco jar instead of downloading the pinned release")
+    parser.add_argument("--base-path", metavar="PATH", default="",
+                        help="the subfolder the site is served from, e.g. /CPF-Website "
+                             "(default: none, the site is served from the root of a domain)")
     args = parser.parse_args()
     out = Path(args.out).resolve()
+    base = args.base_path.rstrip("/")
+    if base and not BASE_PATH.fullmatch(base):
+        parser.error(f"--base-path must look like /folder or /folder/sub, not {args.base_path!r}")
 
     try:
         check_out_folder(out)
         check_java()
         jar = widoco_jar(args.widoco)
-        build(out, jar)
+        build(out, jar, base)
     except BuildError as error:
         if error.details:
             print(error.details, file=sys.stderr)
