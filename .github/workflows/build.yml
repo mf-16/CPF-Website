@@ -41,8 +41,18 @@ jobs:
           key: widoco-${{ hashFiles('build.py') }}
           restore-keys: widoco-
 
+      # With a custom domain (a site/CNAME file), GitHub Pages serves the site
+      # from the root of that domain. Without one, it serves it from
+      # https://<owner>.github.io/<repository>/, so the links get that prefix.
       - name: Build the site
-        run: python3 build.py
+        env:
+          REPOSITORY: ${{ github.event.repository.name }}
+        run: |
+          if [ -f site/CNAME ]; then
+            python3 build.py
+          else
+            python3 build.py --base-path "/$REPOSITORY"
+          fi
 
       - name: Deploy to gh-pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

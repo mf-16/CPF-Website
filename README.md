@@ -70,10 +70,15 @@ python3 -m http.server 8000 -d _site   # then open http://localhost:8000/
 |---|---|
 | `--out DIR` | Build into `DIR`, which must be new, empty or an earlier build. |
 | `--widoco JAR` | Use this Widoco jar, without the checksum check. |
+| `--base-path /X` | Prefix the root-relative links (`/about/`, `/assets/site.css`) with `/X`, for a site served from the subfolder `/X/`. |
 
 ### Publishing with GitHub Actions
 
-`.github/workflows/build.yml` runs `build.py`:
+`.github/workflows/build.yml` runs `build.py`. Without a custom domain, GitHub Pages
+serves the site from `https://<owner>.github.io/<repository>/`, so the workflow builds
+with `--base-path /<repository>`. With a custom domain, add a file `site/CNAME` that
+contains only the domain (e.g. `www.commonprovenancemodel.org`); the workflow then
+builds without a base path and the file is published, which keeps the domain set.
 
 | Event | Build | Publish |
 |---|:---:|:---:|
