@@ -16,7 +16,7 @@
                                                  <http://purl.org/dc/terms/title> "Provenance of Biological Material Ontology (PBM-O)"@en ;
                                                  <http://purl.org/vocab/vann/preferredNamespacePrefix> "pbm" ;
                                                  <http://purl.org/vocab/vann/preferredNamespaceUri> "https://www.commonprovenancemodel.org/ns/pbm#" ;
-                                                 rdfs:comment "Following PROV-O (Section 3.1), the PROV-DM attribute prov:type is expressed in RDF with rdf:type; PBM-O therefore does not declare prov:type. PROV-N, PROV-JSON, and PROV-XML keep prov:type unchanged, e.g. prov:type='pbm:sample'. Each PBM type value (e.g. pbm:sample) is declared as a class equivalent to the corresponding PBM-O class (e.g. pbm:Sample), so RDF produced from PROV-N/PROV-JSON by standard PROV tooling is classified correctly. New RDF should use the capitalized class names."@en ;
+                                                 rdfs:comment "Following PROV-O (Section 3.1), the PROV-DM attribute prov:type is expressed in RDF with rdf:type; PBM-O therefore does not declare prov:type. In PROV-N, PROV-JSON, and PROV-XML, prov:type is kept and its values are the PBM-O class names, e.g. prov:type='pbm:Sample'."@en ;
                                                  rdfs:seeAlso <https://www.commonprovenancemodel.org/ns/cpm#> ,
                                                               <https://www.commonprovenancemodel.org/ontologies/known-issues/> ;
                                                  owl:versionInfo "1.0.0"@en .
@@ -53,10 +53,6 @@
 <http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
 
 
-###  http://purl.org/vocab/vann/usageNote
-<http://purl.org/vocab/vann/usageNote> rdf:type owl:AnnotationProperty .
-
-
 #################################################################
 #    Datatypes
 #################################################################
@@ -71,7 +67,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Acquisition
 :Acquisition rdf:type owl:Class ;
-             owl:equivalentClass :acquisition ;
              rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                              [ rdf:type owl:Restriction ;
                                owl:onProperty <http://www.w3.org/ns/prov#endedAtTime> ;
@@ -84,7 +79,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Container
 :Container rdf:type owl:Class ;
-           owl:equivalentClass :container ;
            rdfs:subClassOf <http://www.w3.org/ns/prov#Collection> ;
            rdfs:comment "a provenance structure that represents a container."@en ;
            rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
@@ -93,7 +87,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Distribution
 :Distribution rdf:type owl:Class ;
-              owl:equivalentClass :distribution ;
               rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                               [ rdf:type owl:Restriction ;
                                 owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
@@ -106,7 +99,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Processing
 :Processing rdf:type owl:Class ;
-            owl:equivalentClass :processing ;
             rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                             [ rdf:type owl:Restriction ;
                               owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
@@ -119,7 +111,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#ProcessingDevice
 :ProcessingDevice rdf:type owl:Class ;
-                  owl:equivalentClass :processingDevice ;
                   rdfs:subClassOf <http://www.w3.org/ns/prov#Agent> ;
                   rdfs:comment "a provenance structure that represents a device for sample processing."@en ;
                   rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
@@ -128,7 +119,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Reception
 :Reception rdf:type owl:Class ;
-           owl:equivalentClass :reception ;
            rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                            [ rdf:type owl:Restriction ;
                              owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
@@ -141,7 +131,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Retrieval
 :Retrieval rdf:type owl:Class ;
-           owl:equivalentClass :retrieval ;
            rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                            [ rdf:type owl:Restriction ;
                              owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
@@ -154,7 +143,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#SOP
 :SOP rdf:type owl:Class ;
-     owl:equivalentClass :sop ;
      rdfs:subClassOf <http://www.w3.org/ns/prov#Plan> ;
      rdfs:comment "a provenance structure that represents a standard operating procedure."@en ;
      rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
@@ -163,7 +151,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Sample
 :Sample rdf:type owl:Class ;
-        owl:equivalentClass :sample ;
         rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
         rdfs:comment "a provenance structure that represents a sample."@en ;
         rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
@@ -172,7 +159,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Source
 :Source rdf:type owl:Class ;
-        owl:equivalentClass :source ;
         rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
         rdfs:comment "a provenance structure that represents a source of a sample."@en ;
         rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
@@ -181,7 +167,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Storage
 :Storage rdf:type owl:Class ;
-         owl:equivalentClass :storage ;
          rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                          [ rdf:type owl:Restriction ;
                            owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
@@ -194,7 +179,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#StorageDevice
 :StorageDevice rdf:type owl:Class ;
-               owl:equivalentClass :storageDevice ;
                rdfs:subClassOf <http://www.w3.org/ns/prov#Agent> ;
                rdfs:comment "a provenance structure that represents a device for sample storage."@en ;
                rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
@@ -203,7 +187,6 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  https://www.commonprovenancemodel.org/ns/pbm#Transport
 :Transport rdf:type owl:Class ;
-           owl:equivalentClass :transport ;
            rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
                            [ rdf:type owl:Restriction ;
                              owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
@@ -212,110 +195,6 @@ xsd:date rdf:type rdfs:Datatype .
            rdfs:comment "a provenance structure that represents the transport of a sample."@en ;
            rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
            rdfs:label "Transport"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#acquisition
-:acquisition rdf:type owl:Class ;
-             <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:acquisition'). Declared as a class equivalent to pbm:Acquisition so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Acquisition."@en ;
-             rdfs:comment "a provenance structure that represents the acquisition of a sample."@en ;
-             rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-             rdfs:label "acquisition"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#container
-:container rdf:type owl:Class ;
-           <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:container'). Declared as a class equivalent to pbm:Container so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Container."@en ;
-           rdfs:comment "a provenance structure that represents a container."@en ;
-           rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-           rdfs:label "container"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#distribution
-:distribution rdf:type owl:Class ;
-              <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:distribution'). Declared as a class equivalent to pbm:Distribution so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Distribution."@en ;
-              rdfs:comment "a provenance structure that represents the distribution or disposal of a sample."@en ;
-              rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-              rdfs:label "distribution"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#processing
-:processing rdf:type owl:Class ;
-            <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:processing'). Declared as a class equivalent to pbm:Processing so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Processing."@en ;
-            rdfs:comment "a provenance structure that represents the processing of a sample."@en ;
-            rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-            rdfs:label "processing"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#processingDevice
-:processingDevice rdf:type owl:Class ;
-                  <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:processingDevice'). Declared as a class equivalent to pbm:ProcessingDevice so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:ProcessingDevice."@en ;
-                  rdfs:comment "a provenance structure that represents a device for sample processing."@en ;
-                  rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-                  rdfs:label "processingDevice"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#reception
-:reception rdf:type owl:Class ;
-           <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:reception'). Declared as a class equivalent to pbm:Reception so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Reception."@en ;
-           rdfs:comment "a provenance structure that represents the reception of a sample."@en ;
-           rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-           rdfs:label "reception"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#retrieval
-:retrieval rdf:type owl:Class ;
-           <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:retrieval'). Declared as a class equivalent to pbm:Retrieval so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Retrieval."@en ;
-           rdfs:comment "a provenance structure that represents the retrieval of a sample from sample storage."@en ;
-           rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-           rdfs:label "retrieval"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#sample
-:sample rdf:type owl:Class ;
-        <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:sample'). Declared as a class equivalent to pbm:Sample so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Sample."@en ;
-        rdfs:comment "a provenance structure that represents a sample."@en ;
-        rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-        rdfs:label "sample"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#sop
-:sop rdf:type owl:Class ;
-     <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:sop'). Declared as a class equivalent to pbm:SOP so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:SOP."@en ;
-     rdfs:comment "a provenance structure that represents a standard operating procedure."@en ;
-     rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-     rdfs:label "sop"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#source
-:source rdf:type owl:Class ;
-        <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:source'). Declared as a class equivalent to pbm:Source so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Source."@en ;
-        rdfs:comment "a provenance structure that represents a source of a sample."@en ;
-        rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-        rdfs:label "source"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#storage
-:storage rdf:type owl:Class ;
-         <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:storage'). Declared as a class equivalent to pbm:Storage so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Storage."@en ;
-         rdfs:comment "a provenance structure that represents the storage of a sample."@en ;
-         rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-         rdfs:label "storage"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#storageDevice
-:storageDevice rdf:type owl:Class ;
-               <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:storageDevice'). Declared as a class equivalent to pbm:StorageDevice so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:StorageDevice."@en ;
-               rdfs:comment "a provenance structure that represents a device for sample storage."@en ;
-               rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-               rdfs:label "storageDevice"@en .
-
-
-###  https://www.commonprovenancemodel.org/ns/pbm#transport
-:transport rdf:type owl:Class ;
-           <http://purl.org/vocab/vann/usageNote> "PBM type value used with prov:type in PROV-N/PROV-JSON/PROV-XML (prov:type='pbm:transport'). Declared as a class equivalent to pbm:Transport so that the rdf:type triple produced from prov:type by the PROV-O mapping is classified as pbm:Transport."@en ;
-           rdfs:comment "a provenance structure that represents the transport of a sample."@en ;
-           rdfs:isDefinedBy <https://www.commonprovenancemodel.org/ns/pbm#> ;
-           rdfs:label "transport"@en .
 
 
 ###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

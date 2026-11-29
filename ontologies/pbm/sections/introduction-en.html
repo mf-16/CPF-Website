@@ -16,27 +16,28 @@ W3C PROV Ontology (PROV-O), which it imports: every PBM class is a subclass of a
 
 <h3 id="intro-structures" class="list">PBM structures</h3>
 
-<p>Each structure is identified in PROV-N and PROV-JSON by a value of the <code>prov:type</code> attribute. In PBM-O
-each type value corresponds to a class (see <a href="#intro-usage">Using PBM terms</a>).</p>
+<p>Each structure is identified in PROV-N, PROV-JSON, and PROV-XML by a value of the <code>prov:type</code> attribute.
+The value is the name of the corresponding PBM-O class, e.g. <code>prov:type='pbm:Sample'</code>
+(see <a href="#intro-usage">Using PBM terms</a>).</p>
 
 <table class="table">
   <thead>
-    <tr><th>Class</th><th><code>prov:type</code> value</th><th>Subclass of</th><th>Definition</th></tr>
+    <tr><th>Class</th><th>Subclass of</th><th>Definition</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>pbm:Sample</code></td><td><code>pbm:sample</code></td><td><code>prov:Entity</code></td><td>a provenance structure that represents a sample.</td></tr>
-    <tr><td><code>pbm:Container</code></td><td><code>pbm:container</code></td><td><code>prov:Collection</code></td><td>a provenance structure that represents a container.</td></tr>
-    <tr><td><code>pbm:SOP</code></td><td><code>pbm:sop</code></td><td><code>prov:Plan</code></td><td>a provenance structure that represents a standard operating procedure.</td></tr>
-    <tr><td><code>pbm:Source</code></td><td><code>pbm:source</code></td><td><code>prov:Entity</code></td><td>a provenance structure that represents a source of a sample.</td></tr>
-    <tr><td><code>pbm:Acquisition</code></td><td><code>pbm:acquisition</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the acquisition of a sample.</td></tr>
-    <tr><td><code>pbm:Transport</code></td><td><code>pbm:transport</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the transport of a sample.</td></tr>
-    <tr><td><code>pbm:Reception</code></td><td><code>pbm:reception</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the reception of a sample.</td></tr>
-    <tr><td><code>pbm:Processing</code></td><td><code>pbm:processing</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the processing of a sample.</td></tr>
-    <tr><td><code>pbm:Storage</code></td><td><code>pbm:storage</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the storage of a sample.</td></tr>
-    <tr><td><code>pbm:Retrieval</code></td><td><code>pbm:retrieval</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the retrieval of a sample from sample storage.</td></tr>
-    <tr><td><code>pbm:Distribution</code></td><td><code>pbm:distribution</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the distribution or disposal of a sample.</td></tr>
-    <tr><td><code>pbm:StorageDevice</code></td><td><code>pbm:storageDevice</code></td><td><code>prov:Agent</code></td><td>a provenance structure that represents a device for sample storage.</td></tr>
-    <tr><td><code>pbm:ProcessingDevice</code></td><td><code>pbm:processingDevice</code></td><td><code>prov:Agent</code></td><td>a provenance structure that represents a device for sample processing.</td></tr>
+    <tr><td><code>pbm:Sample</code></td><td><code>prov:Entity</code></td><td>a provenance structure that represents a sample.</td></tr>
+    <tr><td><code>pbm:Container</code></td><td><code>prov:Collection</code></td><td>a provenance structure that represents a container.</td></tr>
+    <tr><td><code>pbm:SOP</code></td><td><code>prov:Plan</code></td><td>a provenance structure that represents a standard operating procedure.</td></tr>
+    <tr><td><code>pbm:Source</code></td><td><code>prov:Entity</code></td><td>a provenance structure that represents a source of a sample.</td></tr>
+    <tr><td><code>pbm:Acquisition</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the acquisition of a sample.</td></tr>
+    <tr><td><code>pbm:Transport</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the transport of a sample.</td></tr>
+    <tr><td><code>pbm:Reception</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the reception of a sample.</td></tr>
+    <tr><td><code>pbm:Processing</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the processing of a sample.</td></tr>
+    <tr><td><code>pbm:Storage</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the storage of a sample.</td></tr>
+    <tr><td><code>pbm:Retrieval</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the retrieval of a sample from sample storage.</td></tr>
+    <tr><td><code>pbm:Distribution</code></td><td><code>prov:Activity</code></td><td>a provenance structure that represents the distribution or disposal of a sample.</td></tr>
+    <tr><td><code>pbm:StorageDevice</code></td><td><code>prov:Agent</code></td><td>a provenance structure that represents a device for sample storage.</td></tr>
+    <tr><td><code>pbm:ProcessingDevice</code></td><td><code>prov:Agent</code></td><td>a provenance structure that represents a device for sample processing.</td></tr>
   </tbody>
 </table>
 
@@ -44,7 +45,7 @@ each type value corresponds to a class (see <a href="#intro-usage">Using PBM ter
 
 <p>The following PROV-N example shows a sample that is stored in a storage device. Entities are snapshots of
 described objects: the sample before storage (<code>ex:sample1</code>) and the stored sample
-(<code>ex:sample1-stored</code>) are separate entities, both of type <code>pbm:sample</code>. The storage activity
+(<code>ex:sample1-stored</code>) are separate entities, both of type <code>pbm:Sample</code>. The storage activity
 uses the first and generates the second. All identifiers and values are illustrative.</p>
 
 <pre>
@@ -52,11 +53,11 @@ document
   prefix ex &lt;https://example.org/&gt;
   prefix pbm &lt;https://www.commonprovenancemodel.org/ns/pbm#&gt;
 
-  entity(ex:sample1, [prov:type='pbm:sample'])
-  entity(ex:sample1-stored, [prov:type='pbm:sample'])
-  entity(ex:box1, [prov:type='prov:Collection', prov:type='pbm:container'])
-  activity(ex:storage1, 2026-09-01T10:00:00Z, -, [prov:type='pbm:storage'])
-  agent(ex:freezer1, [prov:type='pbm:storageDevice'])
+  entity(ex:sample1, [prov:type='pbm:Sample'])
+  entity(ex:sample1-stored, [prov:type='pbm:Sample'])
+  entity(ex:box1, [prov:type='prov:Collection', prov:type='pbm:Container'])
+  activity(ex:storage1, 2026-09-01T10:00:00Z, -, [prov:type='pbm:Storage'])
+  agent(ex:freezer1, [prov:type='pbm:StorageDevice'])
   used(ex:storage1, ex:sample1, -)
   wasGeneratedBy(ex:sample1-stored, ex:storage1, -)
   wasDerivedFrom(ex:sample1-stored, ex:sample1)
@@ -69,34 +70,27 @@ endDocument
 Standard PROV tools therefore produce the following RDF from the example above (excerpt):</p>
 
 <pre>
-ex:sample1 a prov:Entity, pbm:sample .
+ex:sample1 a prov:Entity, pbm:Sample .
 
-ex:sample1-stored a prov:Entity, pbm:sample ;
+ex:sample1-stored a prov:Entity, pbm:Sample ;
     prov:wasGeneratedBy ex:storage1 ;
     prov:wasDerivedFrom ex:sample1 .
 
-ex:box1 a prov:Entity, prov:Collection, pbm:container ;
+ex:box1 a prov:Entity, prov:Collection, pbm:Container ;
     prov:hadMember ex:sample1-stored .
 
-ex:storage1 a prov:Activity, pbm:storage ;
+ex:storage1 a prov:Activity, pbm:Storage ;
     prov:startedAtTime "2026-09-01T10:00:00Z"^^xsd:dateTime ;
     prov:used ex:sample1 ;
     prov:wasAssociatedWith ex:freezer1 .
 
-ex:freezer1 a prov:Agent, pbm:storageDevice .
+ex:freezer1 a prov:Agent, pbm:StorageDevice .
 </pre>
 
 <p>A larger example combining PBM-O with CPM-O across organisations is on the <a href="/examples/">Examples</a> page.</p>
 
-<p>Please note:</p>
-<ul>
-  <li><strong>Type values and classes.</strong> The PBM structures use lower-case type values
-    (e.g. <code>pbm:sample</code>), while PBM-O names its classes with a capital letter (e.g. <code>pbm:Sample</code>).
-    As in CPM-O, each type value is declared as a class equivalent to the corresponding PBM-O class, so RDF produced
-    from PROV-N or PROV-JSON is classified correctly.</li>
-  <li><strong>Containers.</strong> A container carries two type values, <code>prov:Collection</code> and
-    <code>pbm:container</code>.</li>
-</ul>
+<p>Please note that a container carries two type values, <code>prov:Collection</code> and
+<code>pbm:Container</code>.</p>
 
 <h3 id="intro-scope" class="list">Scope of this version</h3>
 
